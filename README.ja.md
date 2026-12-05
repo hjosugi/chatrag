@@ -34,7 +34,11 @@ export zip ──import──> SQLite ──embed──> vectors
 
 ## インストール
 
-Rust ツールチェーン（<https://rustup.rs>）と C コンパイラが必要です。
+Linux x86_64、macOS arm64（13.4 以降）、Windows x86_64 のビルド済みバイナリを
+[Releases](https://github.com/hjosugi/chatrag/releases) に置いています。
+
+ソースからビルドする場合は、Rust ツールチェーン（<https://rustup.rs>）と C
+コンパイラが必要です。
 
 - Debian / Ubuntu: `sudo apt install build-essential`
 - Fedora: `sudo dnf install gcc make`
@@ -158,6 +162,9 @@ chatrag forget --provider claude --before 2025-01-01
 chatrag forget --provider claude --before 2025-01-01 --yes
 chatrag forget --all --yes
 ```
+
+JSONL は 1 行 1 会話の取り出し形式で、別ツールに食わせるためのものです。
+`chatrag` に再取り込みする形式ではありません。
 
 サービス側に残っているチャットを `forget` しても、次の `import` で戻ります。
 DB は渡されたエクスポートを素直に反映する、という設計です。
@@ -307,6 +314,19 @@ cargo test                         # ONNX バックエンドもビルド
 ```
 
 E2E テストは `tests/fixtures` の小さな偽エクスポートに対して、実バイナリを実行します。
+
+### macOS arm64 のリンクエラー
+
+上流の `ort-sys` の都合で、意味検索付きビルドが
+`Undefined symbols: ___isPlatformVersionAtLeast` で失敗することがあります。
+compiler-rt を明示してください。
+
+```sh
+RUSTFLAGS="-C link-arg=$(clang --print-resource-dir)/lib/darwin/libclang_rt.osx.a" \
+  cargo build --release
+```
+
+キーワード専用ビルド（`--no-default-features`）は影響を受けません。
 
 ## ライセンス
 

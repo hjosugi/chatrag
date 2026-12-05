@@ -45,7 +45,11 @@ export zip ──import──> SQLite ──embed──> vectors
 
 ## Install
 
-You need a Rust toolchain (<https://rustup.rs>) and a C compiler:
+Prebuilt binaries for Linux x86_64, macOS arm64 (13.4 or newer), and Windows
+x86_64 are on the [Releases](https://github.com/hjosugi/chatrag/releases) page.
+
+To build from source, you need a Rust toolchain (<https://rustup.rs>) and a C
+compiler:
 
 - Debian / Ubuntu: `sudo apt install build-essential`
 - Fedora: `sudo dnf install gcc make`
@@ -74,6 +78,19 @@ cargo build --release --no-default-features
 ```
 
 Keyword search, export, and MCP still work in that build.
+
+### macOS arm64 link error
+
+An upstream `ort-sys` issue can fail the semantic build with
+`Undefined symbols: ___isPlatformVersionAtLeast`. Point the linker at
+compiler-rt:
+
+```sh
+RUSTFLAGS="-C link-arg=$(clang --print-resource-dir)/lib/darwin/libclang_rt.osx.a" \
+  cargo build --release
+```
+
+The keyword-only build (`--no-default-features`) is not affected.
 
 ## Quick start
 
@@ -169,6 +186,9 @@ chatrag forget --provider claude --before 2025-01-01        # dry run
 chatrag forget --provider claude --before 2025-01-01 --yes
 chatrag forget --all --yes
 ```
+
+The JSONL export is one conversation per line, for ingestion into another tool.
+It is not an import format for `chatrag`.
 
 If a forgotten chat still exists upstream, the next `import` brings it back.
 That is intentional: the database mirrors the exports you give it.
