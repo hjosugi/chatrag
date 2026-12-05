@@ -19,10 +19,8 @@ pub fn vec_to_blob(v: &[f32]) -> Vec<u8> {
 }
 
 pub fn blob_to_vec(b: &[u8], out: &mut Vec<f32>) {
-    out.extend(
-        b.chunks_exact(4)
-            .map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])),
-    );
+    let (words, _) = b.as_chunks::<4>();
+    out.extend(words.iter().map(|c| f32::from_le_bytes(*c)));
 }
 
 #[cfg_attr(not(feature = "embed"), allow(dead_code))]
