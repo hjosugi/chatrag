@@ -1,0 +1,179 @@
+[
+ {
+  "uuid": "aaaaaaaa-0001-4000-8000-000000000001",
+  "name": "API ゲートウェイの認証設計",
+  "summary": "",
+  "created_at": "2026-09-10T01:00:00.000000Z",
+  "updated_at": "2026-09-10T02:30:00.000000Z",
+  "account": {
+   "uuid": "acct-1"
+  },
+  "chat_messages": [
+   {
+    "uuid": "msg-2026-09-10T01:00:00.000000Z",
+    "text": "Spring Cloud Gateway で共通認証を作りたい。JWT の検証と DB でのトークン管理をどう分けるべき？",
+    "content": [
+     {
+      "type": "text",
+      "text": "Spring Cloud Gateway で共通認証を作りたい。JWT の検証と DB でのトークン管理をどう分けるべき？"
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-09-10T01:00:00.000000Z",
+    "updated_at": "2026-09-10T01:00:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "msg-2026-09-10T01:00:20.000000Z",
+    "text": "This block is not supported on your current device yet.",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "private chain of thought"
+     },
+     {
+      "type": "text",
+      "text": "ゲートウェイでは JWT の署名と有効期限だけを検証します。失効の確認は DynamoDB のトークンテーブルで行います。"
+     },
+     {
+      "type": "tool_use",
+      "name": "artifacts",
+      "input": {
+       "id": "x",
+       "content": "artifact body that is not indexed"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "artifacts",
+      "content": [
+       {
+        "type": "text",
+        "text": "OK"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "QR 認証は別のフィルタに分けると、認証不要のルートと混ざりません。"
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-09-10T01:00:20.000000Z",
+    "updated_at": "2026-09-10T01:00:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "msg-2026-09-10T02:29:00.000000Z",
+    "text": "了解",
+    "content": [
+     {
+      "type": "text",
+      "text": "了解"
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-09-10T02:29:00.000000Z",
+    "updated_at": "2026-09-10T02:29:00.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ },
+ {
+  "uuid": "aaaaaaaa-0002-4000-8000-000000000002",
+  "name": "",
+  "created_at": "2026-10-01T09:00:00.000000Z",
+  "updated_at": "2026-10-01T09:05:00.000000Z",
+  "account": {
+   "uuid": "acct-1"
+  },
+  "chat_messages": [
+   {
+    "uuid": "msg-2026-10-01T09:00:00.000000Z",
+    "text": "このエラーの原因は？",
+    "content": [],
+    "sender": "human",
+    "created_at": "2026-10-01T09:00:00.000000Z",
+    "updated_at": "2026-10-01T09:00:00.000000Z",
+    "attachments": [
+     {
+      "file_name": "paste.txt",
+      "file_size": 120,
+      "file_type": "txt",
+      "extracted_content": "java.lang.NullPointerException: Cannot invoke \"String.length()\"\n\tat com.example.batch.DailyJob.run(DailyJob.java:42)"
+     }
+    ],
+    "files": []
+   },
+   {
+    "uuid": "msg-2026-10-01T09:00:30.000000Z",
+    "text": "DailyJob.java の 42 行目で null の文字列に対して length() を呼んでいます。入力レコードの欠損を先に確認してください。",
+    "content": [
+     {
+      "type": "text",
+      "text": "DailyJob.java の 42 行目で null の文字列に対して length() を呼んでいます。入力レコードの欠損を先に確認してください。"
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-10-01T09:00:30.000000Z",
+    "updated_at": "2026-10-01T09:00:30.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ },
+ {
+  "uuid": "aaaaaaaa-0003-4000-8000-000000000003",
+  "name": "夕飯の献立",
+  "created_at": "2026-11-20T10:00:00.000000Z",
+  "updated_at": "2026-11-20T10:10:00.000000Z",
+  "account": {
+   "uuid": "acct-1"
+  },
+  "chat_messages": [
+   {
+    "uuid": "msg-2026-11-20T10:00:00.000000Z",
+    "text": "冷蔵庫に鶏むね肉とピーマンと玉ねぎがある。15分で作れる夕飯を考えて",
+    "content": [
+     {
+      "type": "text",
+      "text": "冷蔵庫に鶏むね肉とピーマンと玉ねぎがある。15分で作れる夕飯を考えて"
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-20T10:00:00.000000Z",
+    "updated_at": "2026-11-20T10:00:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "msg-2026-11-20T10:00:40.000000Z",
+    "text": "鶏むね肉を薄くそぎ切りにして片栗粉をまぶし、ピーマンと玉ねぎと一緒に強火で炒めます。味付けは醤油とみりんと生姜で、仕上げにごま油を少し加えます。",
+    "content": [
+     {
+      "type": "text",
+      "text": "鶏むね肉を薄くそぎ切りにして片栗粉をまぶし、ピーマンと玉ねぎと一緒に強火で炒めます。味付けは醤油とみりんと生姜で、仕上げにごま油を少し加えます。"
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-20T10:00:40.000000Z",
+    "updated_at": "2026-11-20T10:00:40.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ },
+ {
+  "uuid": "aaaaaaaa-0004-4000-8000-000000000004",
+  "name": "empty chat",
+  "created_at": "2026-11-21T00:00:00Z",
+  "updated_at": "2026-11-21T00:00:00Z",
+  "account": {
+   "uuid": "acct-1"
+  },
+  "chat_messages": []
+ }
+]

@@ -1,0 +1,329 @@
+[
+ {
+  "title": "Snowflake 移行の検証方法",
+  "create_time": 1756684800.0,
+  "update_time": 1756688400.5,
+  "conversation_id": "68b0a1c2-1111-4000-8000-000000000001",
+  "id": "68b0a1c2-1111-4000-8000-000000000001",
+  "current_node": "n6",
+  "default_model_slug": "gpt-5",
+  "is_archived": false,
+  "mapping": {
+   "root": {
+    "id": "root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "sys"
+    ]
+   },
+   "sys": {
+    "id": "sys",
+    "message": {
+     "id": "m-1756684800",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1756684800.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "root",
+    "children": [
+     "old",
+     "n2"
+    ]
+   },
+   "old": {
+    "id": "old",
+    "message": {
+     "id": "m-1756684801",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1756684801.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "BigQuery への移行手順を教えて"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sys",
+    "children": [
+     "olda"
+    ]
+   },
+   "olda": {
+    "id": "olda",
+    "message": {
+     "id": "m-1756684802",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1756684802.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "BigQuery の場合は Data Transfer Service を使います。"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "old",
+    "children": []
+   },
+   "n2": {
+    "id": "n2",
+    "message": {
+     "id": "m-1756684900",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1756684900.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hive から Snowflake への移行で、データの突合をどうやるのがいい？"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sys",
+    "children": [
+     "n3"
+    ]
+   },
+   "n3": {
+    "id": "n3",
+    "message": {
+     "id": "m-1756684901",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1756684901.0,
+     "update_time": null,
+     "content": {
+      "content_type": "thoughts",
+      "thoughts": [
+       {
+        "summary": "s",
+        "content": "hidden reasoning"
+       }
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "n2",
+    "children": [
+     "n4"
+    ]
+   },
+   "n4": {
+    "id": "n4",
+    "message": {
+     "id": "m-1756684902",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1756684902.0,
+     "update_time": null,
+     "content": {
+      "content_type": "code",
+      "language": "python",
+      "text": "print('secret tool code')"
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "python",
+     "channel": null
+    },
+    "parent": "n3",
+    "children": [
+     "n5"
+    ]
+   },
+   "n5": {
+    "id": "n5",
+    "message": {
+     "id": "m-1756684903",
+     "author": {
+      "role": "tool",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1756684903.0,
+     "update_time": null,
+     "content": {
+      "content_type": "execution_output",
+      "parts": [
+       "exit code 0"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "n4",
+    "children": [
+     "n6"
+    ]
+   },
+   "n6": {
+    "id": "n6",
+    "message": {
+     "id": "m-1756684910",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1756684910.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hive から Snowflake へ移行するときの突合は、次の三段階で進めます。\n\n1. 行数の比較。テーブルごとに COUNT(*) を取り、日次パーティション単位で一致を確認します。\n\n2. チェックサムの比較。主キーで並べた各列を連結し、HASH_AGG で集約した値を両環境で比べます。NULL と空文字の扱いが Hive と Snowflake で異なるので、先に正規化します。\n\n3. サンプリングによる値の比較。差分が出たパーティションだけを対象に、行単位で EXCEPT を取ります。3. サンプリングによる値の比較。差分が出たパーティションだけを対象に、行単位で EXCEPT を取ります。3. サンプリングによる値の比較。差分が出たパーティションだけを対象に、行単位で EXCEPT を取ります。3. サンプリングによる値の比較。差分が出たパーティションだけを対象に、行単位で EXCEPT を取ります。3. サンプリングによる値の比較。差分が出たパーティションだけを対象に、行単位で EXCEPT を取ります。3. サンプリングによる値の比較。差分が出たパーティションだけを対象に、行単位で EXCEPT を取ります。3. サンプリングによる値の比較。差分が出たパーティションだけを対象に、行単位で EXCEPT を取ります。3. サンプリングによる値の比較。差分が出たパーティションだけを対象に、行単位で EXCEPT を取ります。3. サンプリングによる値の比較。差分が出たパーティションだけを対象に、行単位で EXCEPT を取ります。3. サンプリングによる値の比較。差分が出たパーティションだけを対象に、行単位で EXCEPT を取ります。3. サンプリングによる値の比較。差分が出たパーティションだけを対象に、行単位で EXCEPT を取ります。3. サンプリングによる値の比較。差分が出たパーティションだけを対象に、行単位で EXCEPT を取ります。\n\n最後に、タイムゾーンの変換と DECIMAL の桁あふれを個別に確認してください。これは見落としやすい点です。"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "n5",
+    "children": []
+   }
+  }
+ },
+ {
+  "title": "Rust lifetime error",
+  "create_time": 1759276800.0,
+  "update_time": 1759277000.0,
+  "conversation_id": "68b0a1c2-2222-4000-8000-000000000002",
+  "id": "68b0a1c2-2222-4000-8000-000000000002",
+  "current_node": "b2",
+  "mapping": {
+   "r": {
+    "id": "r",
+    "message": null,
+    "parent": null,
+    "children": [
+     "b1"
+    ]
+   },
+   "b1": {
+    "id": "b1",
+    "message": {
+     "id": "m-1759276801",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1759276801.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Why does the borrow checker say `borrowed value does not live long enough` here?\n\n```rust\nfn longest(a: &str, b: &str) -> &str { if a.len() > b.len() { a } else { b } }\n```"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "r",
+    "children": [
+     "b2"
+    ]
+   },
+   "b2": {
+    "id": "b2",
+    "message": {
+     "id": "m-1759276810",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1759276810.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "The function returns a reference, but the compiler cannot tell which input it borrows from. Add a lifetime parameter: `fn longest<'a>(a: &'a str, b: &'a str) -> &'a str`."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "b1",
+    "children": []
+   }
+  }
+ }
+]
