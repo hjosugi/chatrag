@@ -1,5 +1,7 @@
 # chatrag
 
+[![ci](https://github.com/hjosugi/chatrag/actions/workflows/ci.yml/badge.svg)](https://github.com/hjosugi/chatrag/actions/workflows/ci.yml)
+
 Local search for your ChatGPT and Claude history. One Rust binary, no account,
 no cloud.
 

@@ -32,7 +32,16 @@ jobs:
         with:
           targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
-      - run: cargo build --release --target ${{ matrix.target }}
+      - name: Build
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = "macOS" ]; then
+            # ort links with -nodefaultlibs, so the arm64 compiler-rt that
+            # provides ___isPlatformVersionAtLeast must be named explicitly.
+            RT="$(clang --print-resource-dir)/lib/darwin/libclang_rt.osx.a"
+            export RUSTFLAGS="-C link-arg=$RT"
+          fi
+          cargo build --release --target ${{ matrix.target }}
       - name: Package
         shell: bash
         run: |
