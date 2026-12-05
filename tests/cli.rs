@@ -301,6 +301,38 @@ fn import_from_zip() {
 }
 
 #[test]
+fn import_a_single_conversation_file() {
+    let home = TempDir::new("single");
+    let work = TempDir::new("single-json");
+    let file = work.path().join("one.json");
+    std::fs::write(
+        &file,
+        serde_json::to_string(&json!({
+            "uuid": "single-1",
+            "name": "単体テスト",
+            "created_at": "2026-01-01T00:00:00Z",
+            "chat_messages": [
+                {"sender": "human", "text": "単体の会話を検索する", "content": []}
+            ]
+        }))
+        .unwrap(),
+    )
+    .unwrap();
+
+    let out = ok(home.path(), &["import", file.to_str().unwrap()]);
+    assert!(out.contains("1 new"), "{out}");
+    let stats = ok(home.path(), &["stats"]);
+    assert!(
+        stats.contains("claude: 1 conversations, 1 messages"),
+        "{stats}"
+    );
+    assert_eq!(
+        titles(&search_json(home.path(), &["単体の会話"])),
+        vec!["単体テスト"]
+    );
+}
+
+#[test]
 fn filters_by_role() {
     let home = TempDir::new("role");
     import_fixtures(home.path());
@@ -390,6 +422,26 @@ fn export_writes_markdown_and_jsonl() {
         .as_array()
         .map(|m| !m.is_empty())
         .unwrap_or(false)));
+
+    // Filters apply to exports too.
+    let claude = work.path().join("claude");
+    ok(
+        h,
+        &[
+            "export",
+            "--format",
+            "jsonl",
+            "--provider",
+            "claude",
+            "--out",
+            claude.to_str().unwrap(),
+        ],
+    );
+    let body = std::fs::read_to_string(claude.join("conversations.jsonl")).unwrap();
+    assert_eq!(body.lines().count(), 3);
+    assert!(body
+        .lines()
+        .all(|l| serde_json::from_str::<Value>(l).unwrap()["provider"] == json!("claude")));
 }
 
 #[test]
@@ -403,11 +455,12 @@ fn forget_needs_confirmation_and_deletes_locally() {
     assert!(!bare.status.success());
     assert!(String::from_utf8_lossy(&bare.stderr).contains("refusing to delete everything"));
 
-    // Without --yes it only lists what would go.
+    // Without --yes it only lists what would go, and exits successfully.
     let dry = run(h, &["forget", "--provider", "claude"]);
-    assert!(!dry.status.success());
+    assert!(dry.status.success());
     let shown = String::from_utf8_lossy(&dry.stdout);
     assert!(shown.contains("would delete 3 conversation(s)"), "{shown}");
+    assert!(shown.contains("nothing deleted"), "{shown}");
     assert_eq!(titles(&search_json(h, &["認証"])).len(), 2);
 
     let out = ok(h, &["forget", "--provider", "claude", "--yes"]);
@@ -582,6 +635,14 @@ fn mcp_modern_stateless() {
         .as_str()
         .unwrap()
         .contains("Rust lifetime error"));
+
+    // Role filter reaches the MCP tool.
+    let by_role = mcp.call(json!({"jsonrpc": "2.0", "id": 9, "method": "tools/call", "params": {
+        "name": "search_chats", "arguments": {"query": "認証", "mode": "keyword", "role": "user", "limit": 5},
+        "_meta": modern_meta()}}));
+    let text = by_role["result"]["content"][0]["text"].as_str().unwrap();
+    assert!(text.contains("(user)"), "{text}");
+    assert!(!text.contains("(assistant)"), "{text}");
 
     // Bad arguments are a tool error, so the model can fix them.
     let bad_args = mcp.call(json!({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {

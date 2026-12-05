@@ -163,16 +163,24 @@ fn chatgpt_message(m: &Value) -> Option<Msg> {
         return None; // thoughts, code, tool output, and so on
     }
     let mut pieces: Vec<&str> = Vec::new();
-    for part in content.get("parts").and_then(Value::as_array)? {
-        match part {
-            Value::String(s) => pieces.push(s),
-            // Voice input is stored as an object with a "text" field.
-            Value::Object(_) => {
-                if let Some(s) = str_field(part, "text") {
-                    pieces.push(s);
+    if let Some(parts) = content.get("parts").and_then(Value::as_array) {
+        for part in parts {
+            match part {
+                Value::String(s) => pieces.push(s),
+                // Voice input is stored as an object with a "text" field.
+                Value::Object(_) => {
+                    if let Some(s) = str_field(part, "text") {
+                        pieces.push(s);
+                    }
                 }
+                _ => {}
             }
-            _ => {}
+        }
+    }
+    // A few older exports keep the text directly on the content object.
+    if pieces.iter().all(|p| p.trim().is_empty()) {
+        if let Some(s) = str_field(content, "text") {
+            pieces.push(s);
         }
     }
     let text = pieces.join("\n").trim().to_string();
@@ -682,6 +690,15 @@ mod tests {
         );
         assert_eq!(conv.messages[1].text, "part one\n\npart two");
         assert_eq!(conv.messages[1].created_at, Some(1_709_175_605));
+    }
+
+    #[test]
+    fn chatgpt_reads_a_legacy_text_field() {
+        let m = json!({
+            "author": {"role": "user"},
+            "content": {"content_type": "text", "text": "legacy text"}
+        });
+        assert_eq!(chatgpt_message(&m).unwrap().text, "legacy text");
     }
 
     #[test]

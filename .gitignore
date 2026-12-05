@@ -3,3 +3,5 @@ target/
 *.db-wal
 *.db-shm
 .fastembed_cache/
+chatrag-export/
+.DS_Store

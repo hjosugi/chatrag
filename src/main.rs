@@ -448,7 +448,8 @@ fn cmd_forget(engine: &Engine, o: &ForgetOptions) -> Result<()> {
         if rows.len() > 20 {
             println!("  ... and {} more", rows.len() - 20);
         }
-        bail!("nothing deleted. Pass --yes to confirm");
+        println!("nothing deleted. Pass --yes to confirm.");
+        return Ok(());
     }
     let tx = engine.conn.unchecked_transaction()?;
     for c in &rows {
