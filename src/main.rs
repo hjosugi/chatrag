@@ -471,8 +471,10 @@ fn cmd_forget(engine: &Engine, o: &ForgetOptions) -> Result<()> {
 fn cmd_doctor(engine: &Engine, home: &Path) -> Result<()> {
     let conn = &engine.conn;
     let quick: String = conn.query_row("PRAGMA quick_check", [], |r| r.get(0))?;
+    let schema: i64 = conn.query_row("PRAGMA user_version", [], |r| r.get(0))?;
     println!("database:  {}", home.join(db::DB_FILE).display());
     println!("sqlite:    {quick}");
+    println!("schema:    v{schema}");
 
     let count = |sql: &str| -> Result<i64> { Ok(conn.query_row(sql, [], |r| r.get(0))?) };
     println!(

@@ -128,3 +128,41 @@ pub fn open(home: &Path) -> Result<Connection> {
     }
     Ok(conn)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn temp_home(tag: &str) -> PathBuf {
+        let dir =
+            std::env::temp_dir().join(format!("chatrag-db-test-{}-{tag}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn stamps_the_schema_version() {
+        let home = temp_home("stamp");
+        let conn = open(&home).unwrap();
+        let version: i64 = conn
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(version, SCHEMA_VERSION);
+        drop(conn);
+        let _ = std::fs::remove_dir_all(&home);
+    }
+
+    #[test]
+    fn refuses_a_database_from_a_newer_build() {
+        let home = temp_home("newer");
+        let path = home.join(DB_FILE);
+        let conn = Connection::open(&path).unwrap();
+        conn.execute_batch("PRAGMA user_version = 99").unwrap();
+        drop(conn);
+
+        let err = open(&home).unwrap_err().to_string();
+        assert!(err.contains("newer chatrag"), "{err}");
+        let _ = std::fs::remove_dir_all(&home);
+    }
+}

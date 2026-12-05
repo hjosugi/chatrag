@@ -1,0 +1,4 @@
+# Keep fixtures and source identical on every platform. A Windows checkout
+# with core.autocrlf would otherwise add CRLF to long_answer.txt and break
+# the exact-text round-trip test.
+* text=auto eol=lf

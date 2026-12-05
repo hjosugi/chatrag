@@ -189,7 +189,9 @@ fn show_rebuilds_long_messages_exactly() {
     import_fixtures(home.path());
     let h = home.path();
     // The long answer is stored as several chunks.
-    let expected = std::fs::read_to_string("tests/fixtures/long_answer.txt").unwrap();
+    let expected = std::fs::read_to_string("tests/fixtures/long_answer.txt")
+        .unwrap()
+        .replace("\r\n", "\n");
     assert!(expected.chars().count() > 800);
     // Look the chat up by the provider's id.
     let shown = ok(h, &["show", "68b0a1c2-1111-4000-8000-000000000001"]);
@@ -469,6 +471,11 @@ fn forget_needs_confirmation_and_deletes_locally() {
     let stats = ok(h, &["stats"]);
     assert!(stats.contains("chatgpt: 3 conversations"), "{stats}");
     assert!(!stats.contains("claude:"), "{stats}");
+
+    // The next import mirrors the export again.
+    let again = ok(h, &["import", CLAUDE]);
+    assert!(again.contains("3 new"), "{again}");
+    assert_eq!(titles(&search_json(h, &["認証"])).len(), 2);
 }
 
 #[test]
@@ -477,6 +484,7 @@ fn doctor_reports_a_healthy_database() {
     import_fixtures(home.path());
     let out = ok(home.path(), &["doctor"]);
     assert!(out.contains("sqlite:    ok"), "{out}");
+    assert!(out.contains("schema:    v1"), "{out}");
     assert!(out.contains("orphans:   none"), "{out}");
     assert!(out.contains("model dir:"), "{out}");
 }
