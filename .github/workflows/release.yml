@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+env:
+  # The prebuilt ONNX Runtime for arm64 macOS is built for 13.4.
+  MACOSX_DEPLOYMENT_TARGET: "13.4"
+
 jobs:
   build:
     name: build (${{ matrix.target }})

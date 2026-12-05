@@ -240,6 +240,10 @@ fn cmd_embed(home: &Path, model: &str, batch: usize, limit: Option<usize>) -> Re
     let goal = limit
         .map(|l| l.min(pending as usize))
         .unwrap_or(pending as usize);
+    if goal == 0 {
+        println!("nothing to embed");
+        return Ok(());
+    }
     eprintln!("{pending} chunks to embed. Loading model {model} (the first run downloads it)...");
     let mut embedder = embed::Embedder::new(model, &db::model_dir(home), true)?;
 

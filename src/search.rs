@@ -534,6 +534,11 @@ impl Engine {
             }
         }
         self.ensure_vectors()?;
+        if self.vectors.as_ref().map(|v| v.dim == 0).unwrap_or(true) {
+            return Ok(Some(
+                "no usable embeddings for this model. Run `chatrag embed` again".into(),
+            ));
+        }
         Ok(None)
     }
 
