@@ -47,6 +47,8 @@ export zip ──import──> SQLite ──embed──> vectors
 
 Prebuilt binaries for Linux x86_64, macOS arm64 (13.4 or newer), and Windows
 x86_64 are on the [Releases](https://github.com/hjosugi/chatrag/releases) page.
+The Linux build targets glibc 2.39 (Ubuntu 24.04); on older distributions,
+build from source.
 
 To build from source, you need a Rust toolchain (<https://rustup.rs>) and a C
 compiler:

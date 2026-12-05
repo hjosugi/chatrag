@@ -35,7 +35,9 @@ export zip ──import──> SQLite ──embed──> vectors
 ## インストール
 
 Linux x86_64、macOS arm64（13.4 以降）、Windows x86_64 のビルド済みバイナリを
-[Releases](https://github.com/hjosugi/chatrag/releases) に置いています。
+[Releases](https://github.com/hjosugi/chatrag/releases) に置いています。Linux 版は
+glibc 2.39（Ubuntu 24.04）向けです。より古いディストリビューションではソースから
+ビルドしてください。
 
 ソースからビルドする場合は、Rust ツールチェーン（<https://rustup.rs>）と C
 コンパイラが必要です。
