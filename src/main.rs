@@ -460,6 +460,7 @@ fn cmd_forget(engine: &Engine, o: &ForgetOptions) -> Result<()> {
         [],
     )?;
     tx.commit()?;
+    engine.conn.execute_batch("PRAGMA optimize")?;
     println!(
         "deleted {} conversation(s) from the local database",
         rows.len()

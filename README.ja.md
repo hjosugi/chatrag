@@ -36,6 +36,12 @@ export zip ──import──> SQLite ──embed──> vectors
 
 Rust ツールチェーン（<https://rustup.rs>）と C コンパイラが必要です。
 
+- Debian / Ubuntu: `sudo apt install build-essential`
+- Fedora: `sudo dnf install gcc make`
+- Arch: `sudo pacman -S --needed base-devel`
+- macOS: `xcode-select --install`
+- Windows: Visual Studio Build Tools の「C++ によるデスクトップ開発」
+
 ```sh
 cargo install --git https://github.com/hjosugi/chatrag
 ```
@@ -285,6 +291,10 @@ MCP サーバーは最初の検索後にモデルをメモリに保持するの�
 - 意味検索はモデル読み込み後に約 1.2 GB のメモリを使います。
 - 履歴が大きいと、初回の埋め込みに 1 時間以上かかることがあります。キーワード検索は
   取り込み直後から使えます。
+- DB は暗号化されていない素の SQLite ファイルです。アーカイブを守りたい場合は
+  ディスク全体の暗号化を使ってください。
+- `forget` は行を消しますが、ファイルサイズはすぐには減りません。SQLite は空き
+  ページを再利用します。明示的に回収するには `VACUUM` を実行します。
 - `chatrag` はサービス側の削除を一切行いません。そこは手動のままです。
 
 ## 開発

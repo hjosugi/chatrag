@@ -43,7 +43,13 @@ export zip ──import──> SQLite ──embed──> vectors
 
 ## Install
 
-You need a Rust toolchain (<https://rustup.rs>) and a C compiler.
+You need a Rust toolchain (<https://rustup.rs>) and a C compiler:
+
+- Debian / Ubuntu: `sudo apt install build-essential`
+- Fedora: `sudo dnf install gcc make`
+- Arch: `sudo pacman -S --needed base-devel`
+- macOS: `xcode-select --install`
+- Windows: Visual Studio Build Tools with "Desktop development with C++"
 
 ```sh
 cargo install --git https://github.com/hjosugi/chatrag
@@ -299,6 +305,10 @@ model on each semantic search (about 2 s); the MCP server keeps it in memory.
 - Semantic search needs about 1.2 GB of RAM after the model loads.
 - A large history can take an hour or more to embed the first time. Keyword
   search works immediately after import.
+- The database is a plain SQLite file. It is not encrypted. Use full-disk
+  encryption if the archive matters.
+- `forget` removes rows but does not shrink the file immediately. SQLite reuses
+  the free pages, and `VACUUM` reclaims them explicitly.
 - `chatrag` never deletes anything on the provider. That stays a manual step.
 
 ## Development

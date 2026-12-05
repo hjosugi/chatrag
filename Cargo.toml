@@ -26,8 +26,8 @@ sha2 = "0.11"
 unicode-normalization = "0.1"
 zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 fastembed = { version = "7.8", optional = true, default-features = false, features = [
-    "ort-download-binaries-native-tls",
-    "hf-hub-native-tls",
+    "ort-download-binaries-rustls-tls",
+    "hf-hub-rustls-tls",
     "onig",
 ] }
 

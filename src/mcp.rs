@@ -219,7 +219,8 @@ fn modern(mut result: Value) -> Value {
 /// Add the cache hints that modern list results must carry.
 fn cacheable(mut result: Value) -> Value {
     result["ttlMs"] = json!(300_000);
-    result["cacheScope"] = json!("public");
+    // The archive is per-user data, even when the server is local.
+    result["cacheScope"] = json!("private");
     result
 }
 

@@ -615,7 +615,7 @@ fn mcp_modern_stateless() {
         json!("chatrag")
     );
     assert!(r["ttlMs"].as_i64().unwrap() >= 0);
-    assert_eq!(r["cacheScope"], json!("public"));
+    assert_eq!(r["cacheScope"], json!("private"));
 
     let list = mcp.call(json!({"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {"_meta": modern_meta()}}));
     assert_eq!(list["result"]["resultType"], json!("complete"));

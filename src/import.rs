@@ -614,6 +614,8 @@ pub fn import_paths(conn: &Connection, paths: &[PathBuf], prune_missing: bool) -
         [],
     )?;
     conn.execute_batch("COMMIT")?;
+    // Give the query planner fresh statistics after a large import.
+    conn.execute_batch("PRAGMA optimize")?;
     Ok(stats)
 }
 

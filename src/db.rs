@@ -1,12 +1,15 @@
 //! Database location and schema.
 
-use anyhow::{Context, Result};
+use anyhow::{bail, Context, Result};
 use rusqlite::Connection;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 /// File name of the SQLite database inside the home directory.
 pub const DB_FILE: &str = "chatrag.db";
+
+/// Bump this when the schema changes in a way that needs a migration.
+const SCHEMA_VERSION: i64 = 1;
 
 const SCHEMA: &str = r#"
 CREATE TABLE IF NOT EXISTS conversations (
@@ -112,6 +115,16 @@ pub fn open(home: &Path) -> Result<Connection> {
     conn.busy_timeout(Duration::from_secs(15))?;
     // WAL lets the MCP server read while an import writes.
     conn.execute_batch("PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;")?;
+    let version: i64 = conn.query_row("PRAGMA user_version", [], |r| r.get(0))?;
+    if version > SCHEMA_VERSION {
+        bail!(
+            "{} was created by a newer chatrag (schema {version}, this build supports {SCHEMA_VERSION})",
+            path.display()
+        );
+    }
     conn.execute_batch(SCHEMA).context("cannot create schema")?;
+    if version < SCHEMA_VERSION {
+        conn.execute_batch(&format!("PRAGMA user_version = {SCHEMA_VERSION}"))?;
+    }
     Ok(conn)
 }

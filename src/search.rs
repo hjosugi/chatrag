@@ -355,7 +355,7 @@ fn title_matches(
         params.push(Sql::Integer(a));
     }
     if let Some(b) = f.before {
-        sql.push_str(" AND COALESCE(cv.created_at, cv.updated_at, 0) < ?");
+        sql.push_str(" AND COALESCE(cv.updated_at, cv.created_at, 0) < ?");
         params.push(Sql::Integer(b));
     }
     sql.push_str(") WHERE cov >= ? AND first_chunk IS NOT NULL ORDER BY cov DESC, t DESC LIMIT 20");
@@ -719,7 +719,15 @@ impl Engine {
         }
 
         let mut ranked: Vec<(i64, f64)> = score.into_iter().collect();
-        ranked.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
+        // Same score: newer messages first, then by chunk id.
+        ranked.sort_by(|a, b| {
+            b.1.total_cmp(&a.1)
+                .then_with(|| {
+                    let time = |id: &i64| meta.get(id).and_then(|m| m.time);
+                    time(&b.0).cmp(&time(&a.0))
+                })
+                .then_with(|| a.0.cmp(&b.0))
+        });
 
         let snippet_terms = terms.all();
         let mut per_conv: HashMap<i64, usize> = HashMap::new();
@@ -873,7 +881,7 @@ impl Engine {
             params.push(Sql::Integer(a));
         }
         if let Some(b) = filters.before {
-            sql.push_str(" AND COALESCE(created_at, updated_at, 0) < ?");
+            sql.push_str(" AND COALESCE(updated_at, created_at, 0) < ?");
             params.push(Sql::Integer(b));
         }
         if let Some(t) = title_contains {
