@@ -2,7 +2,6 @@
 name = "chatrag"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.85"
 description = "Local hybrid search over ChatGPT and Claude exports, with an MCP server"
 repository = "https://github.com/hjosugi/chatrag"
 license = "MIT"
