@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1-alpha.1 — 2026-12-26
+
+- Note the glibc baseline of the Linux release binary.
+
 ## 0.1.0 — 2026-12-05
 
 First public release.

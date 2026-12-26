@@ -1,6 +1,6 @@
 [package]
 name = "chatrag"
-version = "0.1.0"
+version = "0.1.1-alpha.1"
 edition = "2021"
 description = "Local hybrid search over ChatGPT and Claude exports, with an MCP server"
 repository = "https://github.com/hjosugi/chatrag"
